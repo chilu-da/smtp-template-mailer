@@ -1,19 +1,13 @@
 # 定型メール送信アプリ
 
-定型文の編集・保存と、入力した宛先へのSMTP送信を行うTkinterアプリです。
+何度も使う文面を保存しておき、宛先を入れて送るための小さなメールアプリです。文面は画面から編集でき、`templates.json` に保存されます。
 
-## 制作状況
+## 起動と送信
 
-開発版。定型文の管理を実装済み。SMTP接続と実送信は未検証です。
+Python 3.11とTkinterが必要です。
 
-## 動作環境
+```sh
+python mail_app.py
+```
 
-Python 3.11 と Tkinter。Linuxで必要な場合はディストリビューションの Tkinter パッケージも導入してください。 実際に送信する場合はSTARTTLS対応のSMTPサーバーと自分の認証情報を設定します。
-
-## 実行方法
-
-環境変数 `SMTP_EMAIL`、`SMTP_PASSWORD` を設定して `python mail_app.py` を実行します。`SMTP_SERVER` の既定値は `smtp.gmail.com`、`SMTP_PORT` の既定値は `587` です。宛先は画面で入力します。
-
-## 制約と残作業
-
-認証情報を設定すると実際にメール送信が発生します。テンプレートは実行フォルダ内の templates.json に保存されます。
+送信するには、起動前に環境変数 `SMTP_EMAIL` と `SMTP_PASSWORD` を設定します。初期設定は `smtp.gmail.com:587`（STARTTLS）です。別のサーバーを使う場合は `SMTP_SERVER` と `SMTP_PORT` を指定してください。SMTPでの実送信は未検証です。
